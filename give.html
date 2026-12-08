@@ -30,9 +30,27 @@
 <div class="page-head"><div class="wrap"><div class="eyebrow">Give</div><h1>Partner With Us</h1>
 <p>Your gifts help Heaven's Heart go where the Lord sends us.</p></div></div>
 <section><div class="wrap narrow">
-  <div id="giving-widget" class="empty"><h3>Online giving is being set up</h3>
+  <div id="giving-off" class="empty"><h3>Online giving is being set up</h3>
   <p>Soon you'll be able to give here by debit card, credit card or bank account (checking), one time or monthly.</p>
   <p>Until then, please contact Tracy at <a href="tel:+15092163239">509-216-3239</a> or <a href="mailto:Heavensheart4ever@yahoo.com">Heavensheart4ever@yahoo.com</a>.</p></div>
+  <form id="give-form" class="form-card give-form" hidden>
+    <fieldset class="freq"><legend class="sr">How often</legend>
+      <label><input type="radio" name="frequency" value="once" checked><span>One time</span></label>
+      <label><input type="radio" name="frequency" value="monthly"><span>Monthly</span></label>
+    </fieldset>
+    <fieldset class="amounts"><legend class="field-label">Amount</legend>
+      <label><input type="radio" name="preset" value="25"><span>$25</span></label>
+      <label><input type="radio" name="preset" value="50" checked><span>$50</span></label>
+      <label><input type="radio" name="preset" value="100"><span>$100</span></label>
+      <label><input type="radio" name="preset" value="250"><span>$250</span></label>
+    </fieldset>
+    <div class="field"><label for="give-other">Or enter an amount</label>
+      <div class="dollar"><span>$</span><input type="text" id="give-other" inputmode="decimal" placeholder="Other amount" autocomplete="off"></div></div>
+    <div class="field" id="give-fund-wrap" hidden><label for="give-fund">Give to</label><select id="give-fund"></select></div>
+    <button class="btn btn-gold give-btn" type="submit">Continue to secure payment</button>
+    <p class="fine-print">You'll choose debit/credit card or bank account (checking) on the next screen. Payments are processed securely by Stripe; we never see your card or bank number. Monthly gifts can be stopped any time by contacting us.</p>
+    <div class="form-status" role="status" aria-live="polite"></div>
+  </form>
   <div class="notice" style="margin-top:24px"><strong>Nonprofit status pending.</strong> Heaven's Heart is in the process of becoming a registered nonprofit. We'll update this page when our status is approved. Please talk with your tax advisor about whether your gift is tax-deductible.</div>
 </div></section>
 </main>

@@ -9,5 +9,9 @@
   Video example (the id is the part after v= in a YouTube link):
     { id: "dQw4w9WgXcQ", title: "Sunday Worship, Jan 5" }
 */
+/* Giving: the address of the DensaGive service. Leave "" until giving is live;
+   the Give page then shows "Online giving is being set up". */
+window.HH_GIVE_API = "";
+
 window.HH_EVENTS = [];
 window.HH_VIDEOS = [];

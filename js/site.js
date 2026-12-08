@@ -93,6 +93,69 @@
     }
   }
 
+  // Giving form -> DensaGive -> Stripe Checkout
+  var giveForm = document.getElementById('give-form');
+  var giveApi = (window.HH_GIVE_API || '').replace(/\/$/, '');
+  if (giveForm && giveApi) {
+    document.getElementById('giving-off').hidden = true;
+    giveForm.hidden = false;
+    var other = document.getElementById('give-other');
+    var presets = giveForm.querySelectorAll('input[name=preset]');
+    other.addEventListener('input', function () {
+      if (other.value) presets.forEach(function (p) { p.checked = false; });
+    });
+    presets.forEach(function (p) { p.addEventListener('change', function () { other.value = ''; }); });
+
+    fetch(giveApi + '/api/config').then(function (r) { return r.json(); }).then(function (cfg) {
+      var list = (cfg && cfg.funds) || [];
+      if (list.length > 1) {
+        var sel = document.getElementById('give-fund');
+        list.forEach(function (f) { var o = document.createElement('option'); o.textContent = f; sel.appendChild(o); });
+        document.getElementById('give-fund-wrap').hidden = false;
+      }
+    }).catch(function () {});
+
+    giveForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var status = giveForm.querySelector('.form-status');
+      var btn = giveForm.querySelector('[type=submit]');
+      var picked = giveForm.querySelector('input[name=preset]:checked');
+      var raw = other.value ? other.value.replace(/[$,\s]/g, '') : (picked ? picked.value : '');
+      var amount = Number(raw);
+      status.className = 'form-status';
+      if (!raw || !isFinite(amount) || amount < 1) {
+        status.textContent = 'Please choose or enter an amount of at least $1.';
+        status.className = 'form-status err';
+        return;
+      }
+      var fundWrap = document.getElementById('give-fund-wrap');
+      var body = {
+        amount: amount,
+        frequency: giveForm.querySelector('input[name=frequency]:checked').value,
+        fund: fundWrap.hidden ? undefined : document.getElementById('give-fund').value
+      };
+      btn.disabled = true;
+      var label = btn.textContent;
+      btn.textContent = 'Opening secure payment...';
+      fetch(giveApi + '/api/give', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
+      }).then(function (r) { return r.json(); }).then(function (res) {
+        if (res && res.url && /^https:\/\/checkout\.stripe\.com\//.test(res.url)) {
+          window.location.href = res.url;
+          return;
+        }
+        throw new Error((res && res.error) || 'failed');
+      }).catch(function (err) {
+        var msg = err && err.message && err.message !== 'failed' && err.message.indexOf('fetch') === -1 ? err.message : 'Online giving is unavailable right now.';
+        status.innerHTML = '';
+        status.appendChild(document.createTextNode(msg + ' Please try again, or call Tracy at 509-216-3239.'));
+        status.className = 'form-status err';
+        btn.disabled = false;
+        btn.textContent = label;
+      });
+    });
+  }
+
   var y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();
 })();

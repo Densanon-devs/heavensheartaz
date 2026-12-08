@@ -148,3 +148,22 @@ textarea{min-height:150px;resize:vertical}
 .site-foot ul{list-style:none;padding:0;margin:0}
 .site-foot li{margin:5px 0}
 .site-foot .fine{border-top:1px solid rgba(255,255,255,.1);margin-top:30px;padding-top:18px;font-size:.85rem;color:#9aa1b6;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+
+/* give form */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.give-form fieldset{border:0;padding:0;margin:0 0 18px}
+.give-form .field-label{font-weight:700;color:var(--navy);margin-bottom:8px;padding:0}
+.give-form .freq,.give-form .amounts{display:grid;gap:10px}
+.give-form .freq{grid-template-columns:1fr 1fr}
+.give-form .amounts{grid-template-columns:repeat(4,1fr)}
+@media (max-width:520px){.give-form .amounts{grid-template-columns:repeat(2,1fr)}}
+.give-form fieldset label{position:relative;cursor:pointer}
+.give-form fieldset input{position:absolute;opacity:0}
+.give-form fieldset span{display:block;text-align:center;padding:12px;border:2px solid var(--line);border-radius:12px;font-weight:700;color:var(--navy);background:#fff}
+.give-form fieldset input:checked+span{border-color:var(--navy);background:var(--navy);color:#fff}
+.give-form fieldset input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.dollar{display:flex;align-items:center;border:1px solid #cfc7b5;border-radius:10px;background:#fff;padding-left:14px}
+.dollar span{color:var(--muted);font-weight:700}
+.dollar input{border:0!important;padding-left:6px}
+.give-btn{width:100%;font-size:1.1rem;padding:15px}
+.fine-print{font-size:.88rem;color:var(--muted);margin:14px 0 0}
