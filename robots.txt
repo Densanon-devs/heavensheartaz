@@ -1,3 +1,3 @@
 User-agent: *
-Allow: /
-Sitemap: https://heavensheartaz.org/sitemap.xml
+Disallow: /
+# DEMO: on launch restore "Allow: /" and Sitemap: https://heavensheartaz.org/sitemap.xml, and set CNAME to heavensheartaz.org
