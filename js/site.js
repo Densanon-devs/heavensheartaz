@@ -80,7 +80,7 @@
     var vids = window.HH_VIDEOS || [];
     if (vids.length) {
       vBox.innerHTML = '';
-      vBox.className = 'grid g2';
+      vBox.className = vids.length > 1 ? 'grid g2' : 'narrow';
       vids.forEach(function (v) {
         var wrap = document.createElement('div');
         wrap.innerHTML = '<div class="video"><iframe loading="lazy" allowfullscreen ' +
@@ -91,6 +91,18 @@
         vBox.appendChild(wrap);
       });
     }
+  }
+
+  // Home page: newest video (first in HH_VIDEOS); the section stays hidden with none
+  var latest = document.getElementById('latest-video');
+  var lv = (window.HH_VIDEOS || [])[0];
+  if (latest && lv) {
+    latest.querySelector('.video').innerHTML = '<iframe loading="lazy" allowfullscreen ' +
+      'allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" ' +
+      'src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(lv.id) + '"></iframe>';
+    latest.querySelector('iframe').title = lv.title;
+    latest.querySelector('.vt').textContent = lv.title;
+    latest.hidden = false;
   }
 
   // Giving form -> DensaGive -> Stripe Checkout

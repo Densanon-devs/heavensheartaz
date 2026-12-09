@@ -14,4 +14,6 @@
 window.HH_GIVE_API = "";
 
 window.HH_EVENTS = [];
-window.HH_VIDEOS = [];
+window.HH_VIDEOS = [
+  { id: "6eknD8d_GU0", title: "Live Worship & Sermon, November 8, 2026" }
+];
