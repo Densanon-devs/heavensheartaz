@@ -7,7 +7,7 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:18px;line-height:1.65}
-img{max-width:100%;display:block}
+img{max-width:100%;height:auto;display:block}
 a{color:var(--navy-2)}
 a:hover{color:var(--gold-dark)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -186,3 +186,4 @@ textarea{min-height:150px;resize:vertical}
 .gallery a{display:block;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
 .gallery img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;object-position:50% 30%;transition:transform .3s}
 .gallery a:hover img{transform:scale(1.04)}
+[id]{scroll-margin-top:80px}
