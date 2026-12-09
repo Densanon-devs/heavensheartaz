@@ -167,12 +167,15 @@
   var today = new Date(); today.setHours(0, 0, 0, 0);
   els.forEach(function (el) {
     var nths = el.getAttribute('data-nth-sundays').split(',').map(Number);
+    // data-skip="YYYY-MM-DD,..." lists cancelled dates
+    var skip = (el.getAttribute('data-skip') || '').split(',').filter(Boolean);
+    var iso = function (d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); };
     for (var k = 0; k < 3; k++) {
       var y = today.getFullYear(), mo = today.getMonth() + k;
       var first = new Date(y, mo, 1);
       var firstSun = 1 + (7 - first.getDay()) % 7;
       var hits = nths.map(function (n) { return new Date(y, mo, firstSun + 7 * (n - 1)); })
-        .filter(function (d) { return d >= today; });
+        .filter(function (d) { return d >= today && skip.indexOf(iso(d)) < 0; });
       if (hits.length) {
         el.textContent = 'Next: ' + hits[0].toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
         return;

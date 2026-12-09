@@ -148,6 +148,11 @@ textarea{min-height:150px;resize:vertical}
 .site-foot ul{list-style:none;padding:0;margin:0}
 .site-foot li{margin:5px 0}
 .site-foot .fine{border-top:1px solid rgba(255,255,255,.1);margin-top:30px;padding-top:18px;font-size:.85rem;color:#9aa1b6;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+.site-foot .fine{align-items:center}
+.site-foot .by{display:inline-flex;align-items:center;gap:10px;color:#9aa1b6;line-height:1.2}
+.site-foot .by b{display:block;color:#e7eaf3;font-size:1rem;letter-spacing:.04em}
+.site-foot .by:hover b{color:var(--gold)}
+.site-foot .by img{border-radius:50%;display:block}
 
 /* give form */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
