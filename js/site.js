@@ -21,7 +21,7 @@
       var data = new FormData(form);
       if (data.get('_honey')) return; // bot
       var payload = {};
-      data.forEach(function (v, k) { payload[k] = v; });
+      data.forEach(function (v, k) { payload[k] = k in payload ? payload[k] + ', ' + v : v; });
       submit.disabled = true;
       var label = submit.textContent;
       submit.textContent = 'Sending...';

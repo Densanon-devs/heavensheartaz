@@ -107,10 +107,14 @@ details.story p{font-size:.98rem;color:var(--ink)}
 .field{margin-bottom:16px}
 .field label{display:block;font-weight:700;margin-bottom:6px;color:var(--navy)}
 .field .opt{font-weight:400;color:var(--muted);font-size:.9rem}
-input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;padding:12px 14px;border:1px solid #cfc7b5;border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
+input[type=text],input[type=email],input[type=tel],input[type=date],select,textarea{width:100%;padding:12px 14px;border:1px solid #cfc7b5;border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
 textarea{min-height:150px;resize:vertical}
 .check{display:flex;gap:10px;align-items:flex-start;margin-bottom:16px}
 .check input{width:20px;height:20px;margin-top:4px;accent-color:var(--navy)}
+.field.checks{border:0;padding:0;margin:0 0 8px}
+.field.checks legend{font-weight:700;color:var(--navy);margin-bottom:8px;padding:0}
+.field.checks .check{display:flex;font-weight:400;color:var(--ink);margin-bottom:8px}
+.form-note{color:var(--muted);margin:0 0 16px}
 .hp{position:absolute!important;left:-9999px!important}
 .form-status{margin-top:14px;padding:12px 14px;border-radius:10px;display:none}
 .form-status.ok{display:block;background:#e9f6ec;color:#1d5e2c;border:1px solid #b7dfc1}
