@@ -130,7 +130,7 @@ textarea{min-height:150px;resize:vertical}
 
 .empty{background:var(--paper);border:2px dashed var(--line);border-radius:var(--radius);padding:36px;text-align:center;color:var(--muted)}
 .event{display:grid;grid-template-columns:110px 1fr;gap:20px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-bottom:16px}
-.event .date{background:var(--navy);color:#fff;border-radius:12px;text-align:center;padding:12px 6px;font-family:var(--serif)}
+.event .date{align-self:start;background:var(--navy);color:#fff;border-radius:12px;text-align:center;padding:12px 6px;font-family:var(--serif)}
 .event .date .m{color:var(--gold);text-transform:uppercase;letter-spacing:.12em;font-family:var(--sans);font-size:.8rem;font-weight:700}
 .event .date .d{font-size:2.2rem;line-height:1}
 .video{position:relative;aspect-ratio:16/9;border-radius:var(--radius);overflow:hidden;background:#000;box-shadow:var(--shadow)}

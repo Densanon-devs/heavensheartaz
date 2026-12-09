@@ -159,3 +159,24 @@
   var y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();
 })();
+
+// Next date for "2nd & 4th Sunday" style schedules (data-nth-sundays="2,4")
+(function () {
+  var els = document.querySelectorAll('[data-nth-sundays]');
+  if (!els.length) return;
+  var today = new Date(); today.setHours(0, 0, 0, 0);
+  els.forEach(function (el) {
+    var nths = el.getAttribute('data-nth-sundays').split(',').map(Number);
+    for (var k = 0; k < 3; k++) {
+      var y = today.getFullYear(), mo = today.getMonth() + k;
+      var first = new Date(y, mo, 1);
+      var firstSun = 1 + (7 - first.getDay()) % 7;
+      var hits = nths.map(function (n) { return new Date(y, mo, firstSun + 7 * (n - 1)); })
+        .filter(function (d) { return d >= today; });
+      if (hits.length) {
+        el.textContent = 'Next: ' + hits[0].toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+        return;
+      }
+    }
+  });
+})();
