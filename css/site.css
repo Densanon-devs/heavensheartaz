@@ -96,6 +96,7 @@ blockquote.scripture cite{display:block;margin-top:8px;font-family:var(--sans);f
 @media (max-width:560px){.team{grid-template-columns:1fr}}
 .member{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
 .member img{aspect-ratio:1/1;object-fit:cover;width:100%}
+.member .ph{aspect-ratio:1/1;width:100%;display:grid;place-items:center;background:var(--navy);color:var(--gold);font-family:var(--serif);font-size:4rem;font-weight:700}
 .member .body{padding:18px 20px 20px;flex:1}
 .member .role{color:var(--muted);font-size:.98rem}
 details.story{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
